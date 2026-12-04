@@ -58,14 +58,14 @@ CI: `.github/workflows/ci.yml` menjalankan langkah yang sama otomatis untuk seti
 # Status Paruh Semester
 |Kriteria|Status|Bukti|
 |---|---|---|
-|Struktur feature-first|✅|`notes`, `announcements`, `assistant`, `settings`; grep sterilitas Minggu 7 nol hasil|
-|`flutter analyze`|✅|No issues found|
-|`dart format --set-exit-if-changed`|✅|0 file berubah|
-|`flutter test`|✅|29 test lulus|
-|PR kecil + commit jelas|✅|PR #2, #3, #4 merged via review|
-|README + screenshot + cara menjalankan|✅|README tiap minggu|
-|Komentar review ditindaklanjuti|✅|3 blocker diperbaiki + test bukti|
-|CI menolak PR kotor|✅|`.github/workflows/ci.yml`|
+|Struktur feature-first|Ya|`notes`, `announcements`, `assistant`, `settings`; grep sterilitas Minggu 7 nol hasil|
+|`flutter analyze`|Ya|No issues found|
+|`dart format --set-exit-if-changed`|Ya|0 file berubah|
+|`flutter test`|Ya|29 test lulus|
+|PR kecil + commit jelas|Ya|PR #2, #3, #4 merged via review|
+|README + screenshot + cara menjalankan|Ya|README tiap minggu|
+|Komentar review ditindaklanjuti|Ya|3 blocker diperbaiki + test bukti|
+|CI menolak PR kotor|Ya|`.github/workflows/ci.yml`|
 
 # Peta Issue/PR
 |Item|Status|Link|

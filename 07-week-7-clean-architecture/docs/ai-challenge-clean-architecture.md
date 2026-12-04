@@ -1,4 +1,4 @@
-﻿# AI Challenge - Clean Architecture Feature-First
+# AI Challenge - Clean Architecture Feature-First
 
 ## Prompt yang Digunakan
     Project Flutter saya: campus_notify (auth + FCM + daftar pengumuman).
@@ -34,23 +34,23 @@
 ## Tanda over-engineering (yang saya tandai &BATALKAN)
 
 1. **Use case untuk setiap CRUD satu-baris** — TIDAK saya buat semuanya.
-   - `GetNotes` (entry point seragam) ✅
-   - `AddNote` ✅ karena ada **aturan bisnis**: judul wajib tidak kosong (diuji di `notes_usecases_test.dart`).
-   - `SyncNotes` ✅ karena ada **alur multi-langkah**: hitung dirty → upload → tandai bersih.
-   - `DeleteNote` ✅ (aturan: id harus valid) — tetapi kalau CRUD ini nanti benar-benar tanpa aturan apa pun, cukup panggil repository langsung dari notifier.
+   - `GetNotes` (entry point seragam) Ya
+   - `AddNote` Ya karena ada **aturan bisnis**: judul wajib tidak kosong (diuji di `notes_usecases_test.dart`).
+   - `SyncNotes` Ya karena ada **alur multi-langkah**: hitung dirty → upload → tandai bersih.
+   - `DeleteNote` Ya (aturan: id harus valid) — tetapi kalau CRUD ini nanti benar-benar tanpa aturan apa pun, cukup panggil repository langsung dari notifier.
 2. **`Failure` per fitur** — tidak. Semua failure (Local/Network/Auth) diletakkan di `lib/core/failures.dart` karena lintas fitur.
 3. **Base class/interface generik** untuk semua repository — tidak. Over-abstraction; yang penting kontrak spesifik per fitur.
 4. **Mapper terpisah (mapper file, mapper extension)** — tidak. Mapping 1 file (`note_model.dart`) masih jelas;abstract mapper per field baru perlu kalau datanya banyak.
 
 ## Hasil Verifikasi (tiga grep sterilitas)
 
-### 1. Presentation steril dari data mentah — NOL HASIL ✅
+### 1. Presentation steril dari data mentah — NOL HASIL Ya
 ```
 Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreferences\.getInstance|jsonDecode
 ```
 dijalankan pada `lib/features/*/presentation` → **0 hasil**.
 
-### 2. Domain steril dari framework & package — NOL HASIL ✅
+### 2. Domain steril dari framework & package — NOL HASIL Ya
 ```
 import 'package:flutter|import 'package:dio|import 'package:sqflite|import 'package:firebase
 ```

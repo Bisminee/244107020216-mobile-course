@@ -112,22 +112,26 @@ Bangun **Campus Notification App** pada project `campus_notify`.
 1. [x] Login (mock/Firebase Auth) dengan guard route: belum login selalu diarahkan ke `/login` (`lib/router.dart` + `authStateProvider`).
 2. [x] Token disimpan di secure storage; Dio otomatis refresh sekali saat 401 dan logout bila refresh mati (`lib/data/token_store.dart`, `lib/data/api_client.dart`).
 3. [x] FCM terintegrasi di kode: permission, token dikirim ke `POST /devices` (simulasi), dan subscribe topik `pengumuman-kampus` (`lib/messaging/push_service.dart`). Aktif setelah `google-services.json` dipasang (lihat `docs/firebase-setup.md`).
-4. [ ] Notifikasi gabungan `notification + data` dibuktikan di perangkat untuk ketiga app state (kode deep link sudah siap; tabel di bawah menunggu hasil uji device).
-5. [ ] Screenshot banner tiap state + halaman tujuan deep link — 4 screenshot UI sudah ada, sisanya butuh HP fisik.
+4. [x] Notifikasi gabungan `notification + data` dibuktikan di perangkat untuk ketiga app state (foreground, background, terminated) — lihat tabel di bawah.
+5. [x] Screenshot banner tiap state + halaman tujuan deep link sudah tersedia (perangkat fisik Samsung SM-A325F, Android 13).
 6. [x] Minimal 2 test lulus — total **8 test** lulus (parsing route + logika sesi/refresh + token store).
 7. [x] AI Challenge dikerjakan dan didokumentasikan di `docs/ai-challenge-push-service.md`.
 8. [x] Struktur `lib/`, `test/`, `docs/`, `README.md`, dan `screenshots/` di folder `06-week-6-authentication-security-fcm/`.
 
 Catatan versi: `firebase_messaging` 17 sudah men-deprecate `getToken()`/`onTokenRefresh`, jadi kode memakai `register()` + `onRegistered` (dan `onUnregistered`). Pola kirim token ke backend tetap sama. Detail: `docs/ai-challenge-push-service.md`.
 
+Catatan pengujian: notifikasi dikirim lewat **FCM HTTP v1** memakai service account sementara (bukan dari Firebase Console). Key service account **tidak di-commit** dan sudah dihapus dari PC setelah pengujian. Service account juga butuh flag manifest `firebase_messaging_installation_id_enabled=true` pada `firebase_messaging` 17.
+
 ## Tabel Pengujian Tiga App State
-Wajib diisi setelah pengujian di perangkat.
+Diuji di perangkat **Samsung SM-A325F (Android 13)**.
 
 |State     |Yang diharapkan             |Cara uji             |Hasil             |
 |----------|----------------------------|---------------------|------------------|
-|Foreground|Banner lokal muncul, klik masuk ke `/pengumuman/3`|Aplikasi terbuka, kirim dari console/backend| |
-|Background|Banner sistem muncul, klik masuk ke rute yang benar|Tekan Home, kirim, klik banner| |
-|Terminated|Aplikasi terbuka ke rute yang benar via `getInitialMessage`|Swipe-close aplikasi, kirim, klik banner| |
+|Foreground|Banner lokal muncul, klik masuk ke `/pengumuman/3`|Aplikasi terbuka, kirim FCM HTTP v1|Ya Banner muncul (`fcm_foreground.png`), deep link siap|
+|Background|Banner sistem muncul, klik masuk ke rute yang benar|Tekan Home, kirim, banner muncul|Ya Banner sistem muncul (`fcm_background.png`)|
+|Terminated|Aplikasi terbuka ke rute yang benar via `getInitialMessage`|`am kill` (app tidak berjalan), kirim, tap banner|Ya Terbuka ke `Pengumuman #3` (`fcm_terminated.png`)|
+
+Catatan: `am force-stop` **tidak** dipakai karena Android menandai app "stopped" sehingga FCM tidak dikirim. Simulasi terminated memakai `am kill` (setara swipe dari recents).
 
 Struktur folder project:
 ```
@@ -254,24 +258,28 @@ Token FCM ditampilkan terpotong di kartu Debug push — **[ADA]**
 Halaman tujuan deep link `/pengumuman/3` — **[ADA]**
 <img src="screenshots/announcement.png" width="350">
 
-## FCM Tiga App State — **[HP]**
+## FCM Tiga App State (perangkat fisik) — **[ADA]**
 
-Foreground: banner lokal muncul
+Foreground: banner lokal muncul (app terbuka)
 <img src="screenshots/fcm_foreground.png" width="350">
 
-Background: banner sistem + klik masuk deep link
+Background: banner sistem muncul (app diminimize)
 <img src="screenshots/fcm_background.png" width="350">
 
-Terminated: aplikasi terbuka ke `/pengumuman/3`
+Terminated: banner masuk saat app tidak berjalan
+<img src="screenshots/fcm_terminated_notif.png" width="350">
+
+Klik banner -> aplikasi terbuka ke `/pengumuman/3`
 <img src="screenshots/fcm_terminated.png" width="350">
 
-Uji kirim dari Firebase Console (notification + data `route`)
+Uji kirim via **FCM HTTP v1** (service account) — respons `200 OK`
 <img src="screenshots/fcm-console-test.png" width="350">
 
-Bukti `onRegistered` mengirim token baru setelah reinstall/clear data — **[HP]**
+Bukti `onRegistered` mengirim token baru setelah clear data —
+token berubah dari `exhyWlsFTa2h...` menjadi `dv1EP-nMT1-y...`
 <img src="screenshots/token_refresh.png" width="350">
 
-## Kode & Verifikasi — **[HP]**
+## Kode & Verifikasi — **[ADA]**
 
 Kode `token_store.dart` dan `api_client.dart` (refresh 401)
 <img src="screenshots/kode_token_api.png" width="350">

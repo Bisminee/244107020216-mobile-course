@@ -152,12 +152,12 @@ Pencarian dijalankan **sungguhan** di project Minggu 5 dan 6. Path `lib/provider
 - Temuan nyata di luar grep: `Note` punya `toMap`/`fromMap` (entity tercampur mapping), `NoteRepository`/`AuthRepository` mencampur kontrak + implementasi, dan kegagalan masih `throw Exception` mentah tanpa tipe `Failure`.
 
 ## Hasil Verifikasi Tiga Grep (setelah refactor)
-**1. Presentation steril dari data mentah** → **NOL HASIL ✅**
+**1. Presentation steril dari data mentah** → **NOL HASIL Ya**
 ```
 Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreferences\.getInstance|jsonDecode
 lib/features/*/presentation
 ```
-**2. Domain steril dari framework & package** → **NOL HASIL ✅**
+**2. Domain steril dari framework & package** → **NOL HASIL Ya**
 ```
 import 'package:flutter|import 'package:dio|import 'package:sqflite|import 'package:firebase
 lib/features/*/domain
@@ -175,12 +175,12 @@ Prompt, tabel **usulan AI vs keputusan final**, daftar bagian yang saya tandai o
 Ringkasan keputusan:
 |Usulan AI|Keputusan|Alasan|
 |---|---|---|
-|Pisah entity vs model|✅ Diterima|Entity bisnis tidak boleh bergantung format penyimpanan|
-|Interface di domain, impl di data|✅ Diterima|Kontrak dibutuhkan domain, implementasi detail tidak|
-|Use case untuk setiap CRUD|⚠️ Sebagian|Dibuat hanya untuk operasi yang punya aturan bisnis (judul wajib, alur sync)|
-|Repository interface generik|❌ Ditolak|Over-abstraction; kontrak spesifik per fitur lebih jelas|
-|Tambah `fpdart` untuk `Either`|❌ Ditolak|Pakai Dart record, pola kontrak sama tanpa dependency baru|
-|Tambah `get_it` untuk DI|❌ Ditolak|Provider Riverpod sudah cukup|
+|Pisah entity vs model|Ya Diterima|Entity bisnis tidak boleh bergantung format penyimpanan|
+|Interface di domain, impl di data|Ya Diterima|Kontrak dibutuhkan domain, implementasi detail tidak|
+|Use case untuk setiap CRUD|Sebagian Sebagian|Dibuat hanya untuk operasi yang punya aturan bisnis (judul wajib, alur sync)|
+|Repository interface generik|Tidak Ditolak|Over-abstraction; kontrak spesifik per fitur lebih jelas|
+|Tambah `fpdart` untuk `Either`|Tidak Ditolak|Pakai Dart record, pola kontrak sama tanpa dependency baru|
+|Tambah `get_it` untuk DI|Tidak Ditolak|Provider Riverpod sudah cukup|
 
 
 # Refactoring Challenge

@@ -69,14 +69,14 @@ Keputusan awal: **Request changes** -> diperbaiki -> **Approve** -> merge (commi
 
 | Kriteria | Status | Bukti |
 |---|---|---|
-| Struktur feature-first | ✅ | 3 fitur (`notes`, `announcements`, `assistant`) + `settings`; grep sterilitas nol (Minggu 7) |
-| `flutter analyze` | ✅ | No issues found |
-| `dart format --set-exit-if-changed` | ✅ | 0 file berubah |
-| `flutter test` | ✅ | 29 test lulus |
-| PR kecil + commit jelas | ✅ | PR #2, #3, #4 merged via review |
-| README + screenshot + cara jalan | ✅ | README tiap minggu |
-| Komentar review ditindaklanjuti | ✅ | 3 blocker diperbaiki + test bukti |
-| CI menolak PR kotor | ✅ | `.github/workflows/ci.yml` |
+| Struktur feature-first | Ya | 3 fitur (`notes`, `announcements`, `assistant`) + `settings`; grep sterilitas nol (Minggu 7) |
+| `flutter analyze` | Ya | No issues found |
+| `dart format --set-exit-if-changed` | Ya | 0 file berubah |
+| `flutter test` | Ya | 29 test lulus |
+| PR kecil + commit jelas | Ya | PR #2, #3, #4 merged via review |
+| README + screenshot + cara jalan | Ya | README tiap minggu |
+| Komentar review ditindaklanjuti | Ya | 3 blocker diperbaiki + test bukti |
+| CI menolak PR kotor | Ya | `.github/workflows/ci.yml` |
 
 ## 6. Peta Issue/PR
 ```

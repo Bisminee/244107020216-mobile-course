@@ -74,7 +74,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   title: const Text('Token FCM'),
                   subtitle: Text(
                     debug.fcmToken == null
-                        ? 'Belum tersedia (Firebase belum dikonfigurasi)'
+                        ? 'Belum tersedia'
                         : maskToken(debug.fcmToken!),
                   ),
                 ),

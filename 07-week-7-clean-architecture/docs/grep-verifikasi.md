@@ -63,14 +63,14 @@ auth_provider.dart:10: Provider<AuthRepository>((ref) => AuthRepository());
 Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreferences\.getInstance|jsonDecode
 lib/features/*/presentation
 ```
-**NOL HASIL** ✅
+**NOL HASIL** Ya
 
 ### (2) Domain steril dari framework & package
 ```
 import 'package:flutter|import 'package:dio|import 'package:sqflite|import 'package:firebase
 lib/features/*/domain
 ```
-**NOL HASIL** ✅
+**NOL HASIL** Ya
 
 ### (3) Static analysis + test
 ```
