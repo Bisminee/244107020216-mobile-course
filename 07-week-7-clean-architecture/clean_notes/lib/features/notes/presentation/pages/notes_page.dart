@@ -122,6 +122,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        key: const Key('add-note-fab'),
         onPressed: () => _showAddDialog(context),
         child: const Icon(Icons.add),
       ),
@@ -139,11 +140,13 @@ class _NotesPageState extends ConsumerState<NotesPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
+              key: const Key('note-title-field'),
               controller: titleController,
               autofocus: true,
               decoration: const InputDecoration(labelText: 'Judul'),
             ),
             TextField(
+              key: const Key('note-body-field'),
               controller: bodyController,
               decoration: const InputDecoration(labelText: 'Isi'),
             ),
@@ -155,6 +158,7 @@ class _NotesPageState extends ConsumerState<NotesPage> {
             child: const Text('Batal'),
           ),
           FilledButton(
+            key: const Key('save-note-button'),
             onPressed: () {
               ref
                   .read(notesProvider.notifier)
