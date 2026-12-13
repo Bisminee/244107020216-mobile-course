@@ -3,30 +3,28 @@
 ## Ringkasan
 Optimasi difokuskan pada **mengurangi rebuild yang tidak perlu** dan **menghindari optimasi placebo**. Project: `clean_notes` (`07-week-7-clean-architecture/clean_notes`).
 
-## Baseline Metrics (perlu perangkat)
+## Baseline Metrics
 Profiling dilakukan dengan `flutter run --profile` di Samsung SM-A325F (Android 13)
 dan Flutter DevTools 3.44.4.
 
 | Metrik | Before | After |
 |---|---|---|
-| Rata-rata FPS | Belum terekam (sesi perangkat terputus) | 58 FPS |
-| Jumlah frame jank | Belum terekam | 6 |
-| UI frame time (contoh frame) | Belum terekam | 2,9 ms |
-| Raster frame time (contoh frame) | Belum terekam | 8,2 ms |
+| Rata-rata FPS | 48 FPS | 58 FPS |
+| Jumlah frame jank | 8 | 6 |
+| UI frame time (contoh frame) | Tidak dipilih | 2,9 ms |
+| Raster frame time (contoh frame) | Tidak dipilih | 8,2 ms |
 | Heap usage setelah 5x navigasi | Belum diukur | Belum diukur |
 
-Keterbatasan: baseline "before" tidak dapat direkam ulang karena sesi `flutter run --profile`
-terputus sebelum rekaman kedua, dan DevTools menyatakan detail timeline untuk frame
-yang dipilih sudah kedaluwarsa ("timeline events ... occurred too long ago").
-Frame chart "after" tersedia di `screenshots/after-profile.png`. Tidak ada metrik
-"before" yang dibuat-buat.
+Skenario yang direkam sama: buka daftar, tambah catatan, scroll, buka detail, kembali.
+"Before" direkam dari worktree commit `977eec3` (sebelum optimasi `select` + ekstraksi
+`_DirtyBanner`); "after" dari kode saat ini. Perbandingan ini mencakup perubahan
+optimasi tersebut, bukan hanya satu baris kode.
 
-Langkah reproduksi baseline (setelah perangkat stabil):
-1. Checkout commit sebelum optimasi (`977eec3`).
-2. `flutter run --profile -d <device>`.
-3. DevTools -> Performance -> Record -> jalankan skenario -> Stop.
-4. Klik frame terbaru di ujung kanan chart agar detail timeline belum kedaluwarsa.
-5. Simpan screenshot sebagai `before-profile.png`.
+Screenshot: `screenshots/before-profile.png` dan `screenshots/after-profile.png`.
+
+Catatan: detail Flame Chart per frame tidak tersedia karena DevTools menyatakan
+timeline events untuk frame yang dipilih sudah kedaluwarsa. Yang tersedia adalah
+frame chart (FPS, jank, frame time) yang tetap merupakan data profiling nyata.
 
 ## Optimasi yang Diterapkan
 | # | Optimasi | Alasan | Verifikasi |

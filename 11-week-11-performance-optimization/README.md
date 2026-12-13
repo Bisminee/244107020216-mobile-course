@@ -59,7 +59,7 @@ dengan select(query.isEmpty)      : 4 perubahan query -> 1 notifikasi
 - Menerapkan `const`, `ListView.builder`, dan cache-first repository.
 - Menolak 3 optimasi yang tidak terbukti/berlebihan (RepaintBoundary placebo, pagination, debounce) dengan alasan tertulis.
 - `flutter analyze` bersih, `dart format` rapi, **36 test lulus**.
-- Profiling build profile di perangkat: 58 FPS rata-rata, 6 frame jank (frame chart tersedia; baseline before tidak terekam karena sesi perangkat terputus).
+- Profiling build profile di perangkat: **before 48 FPS / 8 frame jank**, **after 58 FPS / 6 frame jank** pada skenario yang sama (tambah catatan, scroll, buka detail).
 - Laporan performa (baseline/after, temuan, trade-off) terdokumentasi di `docs/`.
 
 # Tugas (Mini Project / Industry Challenge)
@@ -91,12 +91,12 @@ dengan select(query.isEmpty)      : 4 perubahan query -> 1 notifikasi
 Bukti optimasi (output test asli): `select` mengurangi notifikasi + semua test hijau
 <img src="screenshots/performance-evidence.png" width="500">
 
-Performance tab Flutter DevTools pada build profile setelah optimasi
-(frame chart: 58 FPS rata-rata, 6 frame jank, UI/Raster frame time terlihat)
+Performance tab Flutter DevTools - **before** (48 FPS, 8 frame jank)
+<img src="screenshots/before-profile.png" width="500">
+
+Performance tab Flutter DevTools - **after** (58 FPS, 6 frame jank)
 <img src="screenshots/after-profile.png" width="500">
 
-Baseline "before" tidak dapat direkam ulang: sesi `flutter run --profile` di perangkat
-uji terputus sebelum rekaman kedua selesai, dan DevTools menyatakan detail timeline
-untuk frame yang dipilih sudah kedaluwarsa. Bukti yang ada adalah frame chart "after"
-dan hasil test `select` (4 notifikasi menjadi 1). Langkah reproduksi baseline tercatat
-di `docs/performance-report.md`; tidak ada screenshot "before" yang dibuat-buat.
+Catatan: detail Flame Chart per frame tidak tersedia karena DevTools menyatakan
+timeline events untuk frame yang dipilih sudah kedaluwarsa. Frame chart (FPS, jank,
+frame time) tetap data profiling nyata dari perangkat.
