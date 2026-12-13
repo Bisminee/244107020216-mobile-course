@@ -4,23 +4,29 @@
 Optimasi difokuskan pada **mengurangi rebuild yang tidak perlu** dan **menghindari optimasi placebo**. Project: `clean_notes` (`07-week-7-clean-architecture/clean_notes`).
 
 ## Baseline Metrics (perlu perangkat)
-Profiling memerlukan `flutter run --profile` di emulator/perangkat fisik. Isi tabel ini setelah profiling:
+Profiling dilakukan dengan `flutter run --profile` di Samsung SM-A325F (Android 13)
+dan Flutter DevTools 3.44.4.
 
 | Metrik | Before | After |
 |---|---|---|
-| Rata-rata frame time (ms) | _(isi)_ | _(isi)_ |
-| Jumlah frame merah (>32 ms) | _(isi)_ | _(isi)_ |
-| Jumlah frame kuning (16–32 ms) | _(isi)_ | _(isi)_ |
-| Heap usage setelah 5x navigasi (MB) | _(isi)_ | _(isi)_ |
+| Rata-rata FPS | Belum terekam (sesi perangkat terputus) | 58 FPS |
+| Jumlah frame jank | Belum terekam | 6 |
+| UI frame time (contoh frame) | Belum terekam | 2,9 ms |
+| Raster frame time (contoh frame) | Belum terekam | 8,2 ms |
+| Heap usage setelah 5x navigasi | Belum diukur | Belum diukur |
 
-Langkah profiling:
-1. `cd 07-week-7-clean-architecture/clean_notes`
-2. `flutter run --profile`
-3. Buka DevTools -> tab Performance -> Record.
-4. Skenario: buka daftar -> scroll cepat -> buka detail -> kembali -> cari `belanja` -> hapus pencarian -> sync.
-5. Stop -> simpan screenshot Flame Chart sebagai `screenshots/before-profile.png`.
-6. Terapkan optimasi (sudah ada di branch `perf/optimizations`), ulangi -> `screenshots/after-profile.png`.
-7. Tab Memory: ambil Heap Snapshot sebelum/sesudah navigasi 5x, bandingkan objek yang menumpuk (controller/listener/stream).
+Keterbatasan: baseline "before" tidak dapat direkam ulang karena sesi `flutter run --profile`
+terputus sebelum rekaman kedua, dan DevTools menyatakan detail timeline untuk frame
+yang dipilih sudah kedaluwarsa ("timeline events ... occurred too long ago").
+Frame chart "after" tersedia di `screenshots/after-profile.png`. Tidak ada metrik
+"before" yang dibuat-buat.
+
+Langkah reproduksi baseline (setelah perangkat stabil):
+1. Checkout commit sebelum optimasi (`977eec3`).
+2. `flutter run --profile -d <device>`.
+3. DevTools -> Performance -> Record -> jalankan skenario -> Stop.
+4. Klik frame terbaru di ujung kanan chart agar detail timeline belum kedaluwarsa.
+5. Simpan screenshot sebagai `before-profile.png`.
 
 ## Optimasi yang Diterapkan
 | # | Optimasi | Alasan | Verifikasi |
@@ -42,7 +48,7 @@ Langkah profiling:
 ```
 flutter analyze                          -> No issues found
 dart format --set-exit-if-changed lib test -> 0 file berubah
-flutter test                             -> 29 test lulus
+flutter test                             -> 36 test lulus
 test/perf_select_test.dart               -> 4 notifikasi -> 1 notifikasi dengan select
 ```
 

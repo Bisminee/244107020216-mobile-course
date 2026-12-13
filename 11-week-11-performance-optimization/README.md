@@ -58,7 +58,8 @@ dengan select(query.isEmpty)      : 4 perubahan query -> 1 notifikasi
 - Mengurangi rebuild yang tidak perlu dengan `select` + ekstraksi widget (terbukti lewat test notifikasi).
 - Menerapkan `const`, `ListView.builder`, dan cache-first repository.
 - Menolak 3 optimasi yang tidak terbukti/berlebihan (RepaintBoundary placebo, pagination, debounce) dengan alasan tertulis.
-- `flutter analyze` bersih, `dart format` rapi, **29 test lulus**.
+- `flutter analyze` bersih, `dart format` rapi, **36 test lulus**.
+- Profiling build profile di perangkat: 58 FPS rata-rata, 6 frame jank (frame chart tersedia; baseline before tidak terekam karena sesi perangkat terputus).
 - Laporan performa (baseline/after, temuan, trade-off) terdokumentasi di `docs/`.
 
 # Tugas (Mini Project / Industry Challenge)
@@ -88,13 +89,14 @@ dengan select(query.isEmpty)      : 4 perubahan query -> 1 notifikasi
 
 # Screenshot
 Bukti optimasi (output test asli): `select` mengurangi notifikasi + semua test hijau
-<img src="screenshots/performance-evidence.png" width="350">
+<img src="screenshots/performance-evidence.png" width="500">
 
-Baseline Flame Chart (`before-profile.png`) — perlu diambil dari DevTools di perangkat
-<img src="screenshots/before-profile.png" width="350">
+Performance tab Flutter DevTools pada build profile setelah optimasi
+(frame chart: 58 FPS rata-rata, 6 frame jank, UI/Raster frame time terlihat)
+<img src="screenshots/after-profile.png" width="500">
 
-Flame Chart setelah optimasi (`after-profile.png`) — perlu diambil dari DevTools di perangkat
-<img src="screenshots/after-profile.png" width="350">
-
-> Profiling Flame Chart tidak bisa dihasilkan otomatis tanpa perangkat/emulator. Langkah
-> pengambilan screenshot ada di `docs/performance-report.md`.
+Baseline "before" tidak dapat direkam ulang: sesi `flutter run --profile` di perangkat
+uji terputus sebelum rekaman kedua selesai, dan DevTools menyatakan detail timeline
+untuk frame yang dipilih sudah kedaluwarsa. Bukti yang ada adalah frame chart "after"
+dan hasil test `select` (4 notifikasi menjadi 1). Langkah reproduksi baseline tercatat
+di `docs/performance-report.md`; tidak ada screenshot "before" yang dibuat-buat.
