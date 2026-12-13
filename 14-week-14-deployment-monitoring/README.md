@@ -65,9 +65,10 @@ Detail lengkap: `docs/release-report.md`.
 - Kandidat beta berhasil dibangun: AAB 49,9 MB dan APK arm64 17,9 MB.
 - Semua pemeriksaan lulus: format 0 perubahan, analyze bersih, 29 test lulus.
 - CI pada commit kandidat lulus dan menyimpan artifact APK/AAB.
-- Langkah distribusi privat via adb terdokumentasi; eksekusi dan bukti perangkat tertunda karena perangkat uji terputus.
+- Distribusi privat via adb berhasil: APK `1.1.0+2` ter-install di Samsung SM-A325F; `versionName=1.1.0`, `versionCode=2002` terverifikasi.
+- Alur utama di perangkat berhasil: tambah catatan dan buka detail pada build beta.
 - Crashlytics/Analytics: kode dan langkah konfigurasi siap di `docs/monitoring-setup.md`; verifikasi dashboard tertunda karena `google-services.json` untuk `com.example.clean_notes` belum tersedia.
-- Keputusan: kandidat siap secara build/pemeriksaan otomatis, belum diperluas sampai uji perangkat dan monitoring terverifikasi.
+- Keputusan: build dan alur utama lulus; perluasan distribusi ditahan sampai monitoring, signing produksi, dan uji alur lain selesai.
 
 # Refleksi
 - **Bukti apa yang diperlukan sebelum memperluas distribusi beta?** Hasil uji alur utama di perangkat pada versi yang sama, crash-free users/sessions yang wajar, tidak ada issue baru yang berdampak pada alur utama, laporan tester yang cocok dengan versi/build, dan artifact yang bisa ditelusuri ke commit.
@@ -94,7 +95,11 @@ Pemeriksaan sebelum rilis (format, analyze, test)
 CI kandidat rilis `1.1.0+2` (success)
 <img src="screenshots/ci-release.png" width="500">
 
-Bukti instalasi perangkat dan aplikasi berjalan belum tersedia karena perangkat uji
-(Samsung SM-A325F) terputus saat proses distribusi. Langkah dan perintahnya sudah
-dicatat di `docs/release-report.md`; bukti akan dilampirkan setelah perangkat
-tersambung kembali.
+Distribusi privat via adb + verifikasi versi
+<img src="screenshots/device-install.png" width="450">
+
+Aplikasi beta berjalan di perangkat (catatan ditambahkan)
+<img src="screenshots/app-running.png" width="350">
+
+Detail catatan pada build beta
+<img src="screenshots/detail-running.png" width="350">

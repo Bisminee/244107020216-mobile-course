@@ -28,27 +28,26 @@ Semua langkah yang sama juga dijalankan otomatis oleh CI dan lulus pada commit `
 |---|---|---|
 | Google Play Internal testing | Tidak tersedia | Tidak ada akses Play Console pada lingkungan ini |
 | Firebase App Distribution | Tidak tersedia | Firebase CLI/akun distribusi tidak tersedia |
-| Distribusi privat via adb | Tertunda | Perangkat uji (Samsung SM-A325F, Android 13) terputus saat proses instal |
+| Distribusi privat via adb | **Berhasil** | APK `1.1.0+2` ter-install di Samsung SM-A325F (Android 13); `versionName=1.1.0`, `versionCode=2002` terverifikasi |
 
-Rencana distribusi privat (dijalankan saat perangkat tersambung):
+Bukti distribusi privat:
 ```
-adb install -r --user 0 build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-adb shell am start -n com.example.clean_notes/.MainActivity
-adb shell dumpsys package com.example.clean_notes | grep versionName
+adb install -r --user 0 app-arm64-v8a-release.apk  -> Success
+dumpsys package com.example.clean_notes             -> versionName=1.1.0, versionCode=2002
 ```
-Bukti yang harus diambil: screenshot versi terpasang (`versionName=1.1.0`, `versionCode=2`) dan alur utama aplikasi.
+Screenshot: `screenshots/device-install.png`, `screenshots/app-running.png`, `screenshots/detail-running.png`.
 
 Sesuai catatan codelab, jalur alternatif ini didokumentasikan beserta keterbatasannya; tidak ada bukti dashboard/distribusi yang dibuat-buat.
 
 ## 4. Uji pada Perangkat (checklist)
 | Alur | Status |
 |---|---|
-| Buka daftar catatan | Menunggu perangkat tersambung |
-| Tambah catatan | Menunggu perangkat tersambung |
-| Cari judul catatan | Menunggu perangkat tersambung |
-| Buka detail catatan | Menunggu perangkat tersambung |
-| Toggle mode gelap | Menunggu perangkat tersambung |
-| Kirim pesan ke asisten AI | Menunggu API key/platform |
+| Buka daftar catatan | Berhasil (`app-running.png`) |
+| Tambah catatan | Berhasil - tersimpan dan muncul di daftar (`app-running.png`) |
+| Buka detail catatan | Berhasil - menampilkan judul, isi, status, waktu (`detail-running.png`) |
+| Cari judul catatan | Diuji lewat widget test; belum diulang manual di perangkat |
+| Toggle mode gelap | Belum diuji manual di perangkat |
+| Kirim pesan ke asisten AI | Belum diuji (butuh API key Gemini di perangkat) |
 
 ## 5. Monitoring
 Konfigurasi Crashlytics + Analytics beserta kode dan langkah verifikasinya ada di `docs/monitoring-setup.md`.
@@ -64,10 +63,10 @@ Konfigurasi Crashlytics + Analytics beserta kode dan langkah verifikasinya ada d
 | Crashlytics/Analytics belum terkonfigurasi | Crash-free rate belum terukur | Selesaikan `google-services.json` lalu verifikasi dashboard |
 
 ## 7. Keputusan Rilis
-Status: **kandidat siap secara build dan pemeriksaan otomatis, belum siap diperluas** sampai:
-1. Uji perangkat pada versi `1.1.0+2` selesai.
-2. Crashlytics/Analytics terverifikasi (minimal satu event dan satu error non-fatal).
-3. Signing produksi disiapkan.
+Status: **kandidat lulus build, pemeriksaan otomatis, dan uji alur utama di perangkat** (tambah catatan + detail pada versi `1.1.0+2`). Perluasan distribusi masih ditahan sampai:
+1. Crashlytics/Analytics terverifikasi (minimal satu event dan satu error non-fatal).
+2. Signing produksi disiapkan.
+3. Alur lain (pencarian, mode gelap, asisten AI) diuji di perangkat.
 
 ## 8. Penggunaan AI untuk Log
 - Konteks yang dianalisis: pesan error integration test `WebSocketChannelException ... /ws` (sudah disamarkan; tidak ada token, email, atau ID pengguna).
